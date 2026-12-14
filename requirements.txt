@@ -1,0 +1,12 @@
+build123d>=0.7.0
+gmsh>=4.12.0
+scikit-fem>=12.0.0
+numpy>=1.26.0
+scipy>=1.11.0
+pyvista>=0.43.0
+vtk>=9.3.0
+matplotlib>=3.8.0
+pydantic>=2.6.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+google-genai>=0.3.0

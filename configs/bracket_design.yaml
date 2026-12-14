@@ -1,0 +1,37 @@
+material:
+  name: "Aluminum 6061-T6"
+  E_mpa: 68900.0
+  nu: 0.33
+  density_kg_mm3: 2.70e-6
+  yield_strength_mpa: 276.0
+  uts_mpa: 310.0
+  # Basquin S-N initiation constants
+  fatigue_strength_coeff_mpa: 620.0
+  fatigue_exponent_b: -0.095
+  # Paris' Law crack growth constants (MPa*sqrt(m), m/cycle)
+  paris_C: 2.5e-11
+  paris_m: 3.1
+  fracture_toughness_kc: 29.0   # MPa*sqrt(m)
+  initial_flaw_mm: 0.5          # Assumed initial surface defect size
+
+load_case:
+  force_z_n: -1500.0            # Cyclic downward tip load (0 to -1500 N)
+  mesh_size_mm: 5.0
+
+design_targets:
+  min_static_fos: 1.50            # Peak von Mises <= 276 / 1.5 = 184 MPa
+  min_propagation_cycles: 200000  # Damage-tolerant Paris' Law crack growth target
+
+initial_parameters:
+  leg_height: 100.0
+  leg_length: 100.0
+  thickness: 12.0
+  width: 40.0
+  inner_fillet: 6.0
+  pocket_radius: 10.0           # Weight-reduction pocket in horizontal leg
+
+parameter_bounds:
+  thickness: [6.0, 20.0]
+  width: [25.0, 60.0]
+  inner_fillet: [2.0, 22.0]
+  pocket_radius: [0.0, 18.0]
